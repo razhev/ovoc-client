@@ -29,8 +29,8 @@ Cloak заворачивает трафик OpenVPN в обычную с вид�
 ## Установка
 
 Приложение раздаётся через TestFlight: [присоединиться к бете](https://testflight.apple.com/join/KMXkHFyz).
-Нужен iPhone с iOS 16 или новее и приложение TestFlight. Текущая сборка — 0.1.0 (15)
-от 2026-10-17; что менялось от сборки к сборке — в [CHANGELOG.md](CHANGELOG.md).
+Нужен iPhone с iOS 16 или новее и приложение TestFlight. Текущая сборка — [0.1.0 (16)](https://github.com/razhev/ovoc-client/releases/tag/v0.1.0-build16)
+от 2026-12-03. История изменений есть в [CHANGELOG.md](CHANGELOG.md).
 
 В App Store приложения нет. Правило 5.4 Apple допускает VPN-приложения только от организаций,
 а российская витрина удаляет такие клиенты по требованию.

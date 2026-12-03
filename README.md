@@ -20,8 +20,8 @@ hard to tell apart from a visit to a regular website.
 - Imports an Amnezia `vpn://…` key, pasted or opened as a file. The key stays on the phone,
   inside the iOS VPN configuration.
 - Connects and disconnects with one button and describes each state in plain words.
-- Can keep selected Russian services (banks, marketplaces, government portals) outside the
-  tunnel. All exceptions are off until you turn them on.
+- Can keep selected Russian services outside the tunnel, including banks, VseInstrumenti.ru,
+  Federal Tax Service sites and apps, and Samokat delivery. Each exception is off by default.
 - Shows the tunnel log on its own screen and shares it in one tap.
 - Has a Russian and an English interface.
 

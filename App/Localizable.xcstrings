@@ -232,6 +232,17 @@
         }
       }
     },
+    "ВсеИнструменты.ру": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VseInstrumenti.ru"
+          }
+        }
+      }
+    },
     "Вы нажали «Не разрешать» (или VPN запрещён профилем управления). %@ и выберите «Разрешить».": {
       "extractionState": "manual",
       "localizations": {
@@ -1165,6 +1176,17 @@
         }
       }
     },
+    "Самокат": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samokat"
+          }
+        }
+      }
+    },
     "Сбер": {
       "extractionState": "manual",
       "localizations": {
@@ -1369,6 +1391,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The tub is empty"
+          }
+        }
+      }
+    },
+    "ФНС России": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Federal Tax Service"
           }
         }
       }

@@ -74,6 +74,18 @@ final class ServiceBypassTests: XCTestCase {
         }
     }
 
+    func testPreviouslySelectingAllTenServicesKeepsNewGroupsOptIn() throws {
+        let previous = ["ozon", "wildberries", "yandex", "max", "cdek", "gosuslugi",
+                        "mosru", "mosenergosbyt", "tbank", "sber"]
+        let saved: [String: Any] = [ServiceBypassPolicy.configurationKey: ["schemaVersion": 1, "services": previous]]
+        let policy = try ServiceBypassPolicy(configuration: saved)
+        XCTAssertEqual(Set(policy.services.map(\.rawValue)), Set(previous))
+        let networks = try ServiceBypassCatalog.loadBundled().networks(for: policy)
+        for address in ["185.169.155.166", "213.24.64.175", "185.169.155.69"] {
+            XCTAssertFalse(networks.contains { $0.contains(address: address) }, address)
+        }
+    }
+
     func testMalformedCIDRsAndNonPublicNetworks() throws {
         for text in ["foo/24", "1.2.3.4/33", "::/129", "1.2.3.4/-1", "1.2.3.4/", "1.2.3.4", "1.2.3.4/24/1", "fe80::1%en0/64", "1.2.3.4\0/32"] {
             XCTAssertThrowsError(try IPNetwork(text), text)
@@ -135,6 +147,14 @@ final class ServiceBypassTests: XCTestCase {
             (.mosru, ["94.79.51.135", "94.79.51.136", "212.11.155.134", "212.45.30.1",
                       "212.11.155.165", "212.11.152.248"], ["94.79.51.1", "212.11.155.1", "212.45.30.4"]),
             (.mosenergosbyt, ["195.82.140.164", "195.82.140.228", "195.82.140.218"], ["195.82.141.1"]),
+            (.vseinstrumenti, ["185.169.155.85", "185.169.155.166", "185.40.155.13", "155.212.234.5"],
+                             ["185.169.155.84", "185.169.155.69", "185.40.155.14", "155.212.234.6"]),
+            (.fns, ["195.208.66.236", "212.193.155.41", "37.220.161.65", "213.24.64.17",
+                    "213.24.64.175", "213.24.64.178", "213.24.64.181", "213.24.64.140"],
+                   ["213.24.64.18", "213.24.64.176", "212.193.155.43", "213.59.253.7"]),
+            (.samokat, ["109.238.88.243", "185.169.155.69", "185.31.113.61", "151.236.115.221",
+                        "151.236.66.125", "212.193.157.120", "92.53.68.17"],
+                       ["109.238.88.244", "185.169.155.85", "185.31.113.62", "212.193.157.121"]),
         ]
         for (service, included, excluded) in cases {
             let networks = try catalog.networks(for: ServiceBypassPolicy(services: [service]))

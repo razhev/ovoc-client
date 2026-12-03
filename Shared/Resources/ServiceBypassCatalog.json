@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-10-11.1",
-  "reviewedAt": "2026-10-11",
+  "catalogVersion": "2026-12-01.1",
+  "reviewedAt": "2026-12-01",
   "compatibility": "experimental-device-validation-pending",
   "services": [
     {
@@ -1126,6 +1126,381 @@
           "domains": [
             "securepayments.sberbank.ru"
           ]
+        }
+      ]
+    },
+    {
+      "id": "vseinstrumenti",
+      "routes": [
+        {
+          "cidr": "155.212.234.5/32",
+          "source": "https://rdap.db.ripe.net/ip/155.212.234.5",
+          "registryName": "RU-SERVICEPIPE-19911202",
+          "domains": [
+            "j4uxcjr7tgk1.servicepipe.tech"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.40.155.13/32",
+          "source": "https://rdap.db.ripe.net/ip/185.40.155.13",
+          "registryName": "RU-CLUSTER-20131115",
+          "domains": [
+            "cdn.vseinstrumenti.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.169.155.85/32",
+          "source": "https://rdap.db.ripe.net/ip/185.169.155.85",
+          "registryName": "RU-SERVICEPIPE-20160923",
+          "domains": [
+            "auth.vseinstrumenti.ru",
+            "m.vseinstrumenti.ru",
+            "oauth2.vseinstrumenti.ru",
+            "vseinstrumenti.ru",
+            "www.vseinstrumenti.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.169.155.166/32",
+          "source": "https://rdap.db.ripe.net/ip/185.169.155.166",
+          "registryName": "RU-SERVICEPIPE-20160923",
+          "domains": [
+            "bfm.vseinstrumenti.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "fns",
+      "routes": [
+        {
+          "cidr": "37.220.161.65/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.161.65",
+          "registryName": "NGENIX-MTS-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "37.220.161.67/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.161.67",
+          "registryName": "NGENIX-MTS-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "37.220.163.27/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.163.27",
+          "registryName": "NGENIX-BEELINE-MSK-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "37.220.163.28/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.163.28",
+          "registryName": "NGENIX-BEELINE-MSK-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "46.235.184.211/32",
+          "source": "https://rdap.db.ripe.net/ip/46.235.184.211",
+          "registryName": "NGENIX-RT-MSK-NET",
+          "domains": [
+            "data.nalog.ru",
+            "npd.nalog.ru",
+            "patent.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "46.235.186.77/32",
+          "source": "https://rdap.db.ripe.net/ip/46.235.186.77",
+          "registryName": "NGENIX",
+          "domains": [
+            "data.nalog.ru",
+            "npd.nalog.ru",
+            "patent.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "78.41.110.74/32",
+          "source": "https://rdap.db.ripe.net/ip/78.41.110.74",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "78.41.110.75/32",
+          "source": "https://rdap.db.ripe.net/ip/78.41.110.75",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "93.93.89.165/32",
+          "source": "https://rdap.db.ripe.net/ip/93.93.89.165",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "93.93.89.166/32",
+          "source": "https://rdap.db.ripe.net/ip/93.93.89.166",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "195.208.66.236/32",
+          "source": "https://rdap.db.ripe.net/ip/195.208.66.236",
+          "registryName": "NGENIX",
+          "domains": [
+            "nalog.gov.ru",
+            "nalog.ru",
+            "www.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.193.152.77/32",
+          "source": "https://rdap.db.ripe.net/ip/212.193.152.77",
+          "registryName": "NGENIX-INFRASTRUCTURE-NET",
+          "domains": [
+            "npd.nalog.ru",
+            "patent.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.193.155.41/32",
+          "source": "https://rdap.db.ripe.net/ip/212.193.155.41",
+          "registryName": "NGENIX-INFRASTRUCTURE-NET",
+          "domains": [
+            "data.nalog.ru",
+            "npd.nalog.ru",
+            "patent.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.193.155.42/32",
+          "source": "https://rdap.db.ripe.net/ip/212.193.155.42",
+          "registryName": "NGENIX-INFRASTRUCTURE-NET",
+          "domains": [
+            "data.nalog.ru",
+            "npd.nalog.ru",
+            "patent.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.193.157.164/32",
+          "source": "https://rdap.db.ripe.net/ip/212.193.157.164",
+          "registryName": "NGENIX-INFRASTRUCTURE-NET",
+          "domains": [
+            "data.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.17/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.17",
+          "registryName": "FNS-KRASNODAR",
+          "domains": [
+            "lkfl2.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.140/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.140",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "service.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.151/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.151",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "rmsp.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.170/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.170",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "pb.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.175/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.175",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "lkfl2.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.178/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.178",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "lkip2.nalog.ru",
+            "lkul.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.181/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.181",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "lknpd.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.24.64.183/32",
+          "source": "https://rdap.db.ripe.net/ip/213.24.64.183",
+          "registryName": "RTCOMM-NTI",
+          "domains": [
+            "egrul.nalog.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "samokat",
+      "routes": [
+        {
+          "cidr": "37.220.161.116/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.161.116",
+          "registryName": "NGENIX-MTS-NET",
+          "domains": [
+            "cm.samokat.ru",
+            "img.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "37.220.161.213/32",
+          "source": "https://rdap.db.ripe.net/ip/37.220.161.213",
+          "registryName": "NGENIX-MTS-NET",
+          "domains": [
+            "cm.samokat.ru",
+            "img.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "46.235.185.96/32",
+          "source": "https://rdap.db.ripe.net/ip/46.235.185.96",
+          "registryName": "NGENIX-RT-MSK-NET",
+          "domains": [
+            "cm.samokat.ru",
+            "img.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "92.53.68.17/32",
+          "source": "https://rdap.db.ripe.net/ip/92.53.68.17",
+          "registryName": "SELECTEL-NET",
+          "domains": [
+            "terms.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "109.238.88.243/32",
+          "source": "https://rdap.db.ripe.net/ip/109.238.88.243",
+          "registryName": "RU-SERVICEPIPE-20101203",
+          "domains": [
+            "samokat.ru",
+            "www.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.66.125/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.66.125",
+          "registryName": "CDNVIDEO-NET",
+          "domains": [
+            "cdn.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.115.221/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.115.221",
+          "registryName": "CDNVIDEO-NET",
+          "domains": [
+            "assets.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.31.113.61/32",
+          "source": "https://rdap.db.ripe.net/ip/185.31.113.61",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "assets.samokat.ru",
+            "cdn.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.169.155.69/32",
+          "source": "https://rdap.db.ripe.net/ip/185.169.155.69",
+          "registryName": "RU-SERVICEPIPE-20160923",
+          "domains": [
+            "api-web.samokat.ru",
+            "api.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.193.157.120/32",
+          "source": "https://rdap.db.ripe.net/ip/212.193.157.120",
+          "registryName": "NGENIX-INFRASTRUCTURE-NET",
+          "domains": [
+            "cm.samokat.ru",
+            "img.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
         }
       ]
     }

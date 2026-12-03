@@ -1,0 +1,533 @@
+{
+  "reviewedAt": "2026-12-01",
+  "recordTypes": [
+    "A",
+    "AAAA"
+  ],
+  "resolvers": {
+    "cloudflare": "https://cloudflare-dns.com/dns-query",
+    "google": "https://dns.google/resolve?edns_client_subnet=77.88.8.0%2F24"
+  },
+  "environment": "Public DNS from a Mac. Google queries requested a Russian ECS prefix. Addresses and aliases combine A and AAAA responses for each listed resolver.",
+  "observations": [
+    {
+      "service": "vseinstrumenti",
+      "domain": "auth.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.85"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["www.vseinstrumenti.ru"]
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "bfm.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.166"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["mapispcert.vseinstrumenti.ru"]
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "cdn.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.40.155.13"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["user65481.clients-cdnnow.ru"]
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "j4uxcjr7tgk1.servicepipe.tech",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["155.212.234.5"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "m.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.85"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["www.vseinstrumenti.ru"]
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "oauth2.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.85"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["www.vseinstrumenti.ru"]
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.85"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "vseinstrumenti",
+      "domain": "www.vseinstrumenti.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.85"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "data.nalog.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["37.220.161.65", "37.220.161.67", "37.220.163.27", "37.220.163.28", "46.235.184.211", "46.235.186.77", "78.41.110.74", "78.41.110.75", "93.93.89.165", "93.93.89.166", "212.193.155.41", "212.193.155.42", "212.193.157.164"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s41252.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "data.nalog.ru",
+      "resolvers": ["google"],
+      "addresses": ["93.93.89.165", "93.93.89.166"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s41252.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "egrul.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.183"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "lkfl2.nalog.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": [],
+      "dnsStatus": {"A": 2, "AAAA": 2},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "lkfl2.nalog.ru",
+      "resolvers": ["google"],
+      "addresses": ["213.24.64.17", "213.24.64.175"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["lkfl21.gi.nalog.ru"]
+    },
+    {
+      "service": "fns",
+      "domain": "lkip2.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.178"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "lknpd.nalog.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": [],
+      "dnsStatus": {"A": 2, "AAAA": 2},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "lknpd.nalog.ru",
+      "resolvers": ["google"],
+      "addresses": ["213.24.64.181"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["lknpd.gi.nalog.ru"]
+    },
+    {
+      "service": "fns",
+      "domain": "lkul.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.178"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "nalog.gov.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["195.208.66.236"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["195.208.66.236"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "npd.nalog.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["46.235.184.211", "46.235.186.77", "212.193.152.77", "212.193.155.41", "212.193.155.42"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s78717.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "npd.nalog.ru",
+      "resolvers": ["google"],
+      "addresses": ["46.235.184.211", "46.235.186.77", "212.193.155.41", "212.193.155.42"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s78717.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "patent.nalog.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["46.235.184.211", "46.235.186.77", "212.193.152.77", "212.193.155.41", "212.193.155.42"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s94196.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "patent.nalog.ru",
+      "resolvers": ["google"],
+      "addresses": ["46.235.184.211", "46.235.186.77", "212.193.155.41", "212.193.155.42"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s94196.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "pb.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.170"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "rmsp.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.151"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "service.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["213.24.64.140"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "fns",
+      "domain": "www.nalog.gov.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["46.235.184.211", "46.235.186.77", "212.193.155.41", "212.193.155.42"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["s19269.cdn.ngenix.net"]
+    },
+    {
+      "service": "fns",
+      "domain": "www.nalog.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["195.208.66.236"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "api-web.samokat.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.69"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "api.samokat.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["185.169.155.69"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "assets.samokat.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["185.31.113.61"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["8f0068cc-b922-4f52-9858-17ea104c6884.selcdn.net", "p6ask0tqr7.a.trbcdn.net"]
+    },
+    {
+      "service": "samokat",
+      "domain": "assets.samokat.ru",
+      "resolvers": ["google"],
+      "addresses": ["151.236.115.221"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["8f0068cc-b922-4f52-9858-17ea104c6884.selcdn.net", "p6ask0tqr7.a.trbcdn.net"]
+    },
+    {
+      "service": "samokat",
+      "domain": "cdn.samokat.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["185.31.113.61"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["f1989d1c-2d95-4adb-94c7-83291312b5a1.selcdn.net", "h5lbp806x7.a.trbcdn.net"]
+    },
+    {
+      "service": "samokat",
+      "domain": "cdn.samokat.ru",
+      "resolvers": ["google"],
+      "addresses": ["151.236.66.125"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["f1989d1c-2d95-4adb-94c7-83291312b5a1.selcdn.net", "h5lbp806x7.a.trbcdn.net"]
+    },
+    {
+      "service": "samokat",
+      "domain": "cm.samokat.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["37.220.161.116", "37.220.161.213", "46.235.185.96", "212.193.157.120"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "cm.samokat.ru",
+      "resolvers": ["google"],
+      "addresses": ["46.235.185.96", "212.193.157.120"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "img.samokat.ru",
+      "resolvers": ["cloudflare"],
+      "addresses": ["37.220.161.116", "37.220.161.213", "46.235.185.96", "212.193.157.120"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "img.samokat.ru",
+      "resolvers": ["google"],
+      "addresses": ["46.235.185.96", "212.193.157.120"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "samokat.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["109.238.88.243"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": []
+    },
+    {
+      "service": "samokat",
+      "domain": "terms.samokat.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["92.53.68.17"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["access.ru-1.storage.selcloud.ru"]
+    },
+    {
+      "service": "samokat",
+      "domain": "www.samokat.ru",
+      "resolvers": ["cloudflare", "google"],
+      "addresses": ["109.238.88.243"],
+      "dnsStatus": {"A": 0, "AAAA": 0},
+      "aliases": ["samokat.ru"]
+    }
+  ],
+  "networkRegistries": [
+    {
+      "queryIP": "37.220.161.65",
+      "source": "https://rdap.db.ripe.net/ip/37.220.161.65",
+      "name": "NGENIX-MTS-NET",
+      "startAddress": "37.220.161.0",
+      "endAddress": "37.220.161.255",
+      "announcedPrefix": "37.220.161.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "37.220.163.27",
+      "source": "https://rdap.db.ripe.net/ip/37.220.163.27",
+      "name": "NGENIX-BEELINE-MSK-NET",
+      "startAddress": "37.220.163.0",
+      "endAddress": "37.220.163.255",
+      "announcedPrefix": "37.220.163.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "46.235.184.211",
+      "source": "https://rdap.db.ripe.net/ip/46.235.184.211",
+      "name": "NGENIX-RT-MSK-NET",
+      "startAddress": "46.235.184.0",
+      "endAddress": "46.235.184.255",
+      "announcedPrefix": "46.235.184.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "46.235.185.96",
+      "source": "https://rdap.db.ripe.net/ip/46.235.185.96",
+      "name": "NGENIX-RT-MSK-NET",
+      "startAddress": "46.235.185.0",
+      "endAddress": "46.235.185.255",
+      "announcedPrefix": "46.235.185.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "46.235.186.77",
+      "source": "https://rdap.db.ripe.net/ip/46.235.186.77",
+      "name": "NGENIX",
+      "startAddress": "46.235.186.0",
+      "endAddress": "46.235.186.255",
+      "announcedPrefix": "46.235.186.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "78.41.110.74",
+      "source": "https://rdap.db.ripe.net/ip/78.41.110.74",
+      "name": "NGENIX-NET",
+      "startAddress": "78.41.110.0",
+      "endAddress": "78.41.110.255",
+      "announcedPrefix": "78.41.110.0/23",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "92.53.68.17",
+      "source": "https://rdap.db.ripe.net/ip/92.53.68.17",
+      "name": "SELECTEL-NET",
+      "startAddress": "92.53.68.0",
+      "endAddress": "92.53.68.255",
+      "announcedPrefix": "92.53.64.0/19",
+      "asns": ["49505"]
+    },
+    {
+      "queryIP": "93.93.89.165",
+      "source": "https://rdap.db.ripe.net/ip/93.93.89.165",
+      "name": "NGENIX-NET",
+      "startAddress": "93.93.89.0",
+      "endAddress": "93.93.89.255",
+      "announcedPrefix": "93.93.88.0/23",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "109.238.88.243",
+      "source": "https://rdap.db.ripe.net/ip/109.238.88.243",
+      "name": "RU-SERVICEPIPE-20101203",
+      "startAddress": "109.238.88.0",
+      "endAddress": "109.238.91.255",
+      "announcedPrefix": "109.238.88.0/24",
+      "asns": ["201706"]
+    },
+    {
+      "queryIP": "151.236.66.125",
+      "source": "https://rdap.db.ripe.net/ip/151.236.66.125",
+      "name": "CDNVIDEO-NET",
+      "startAddress": "151.236.64.0",
+      "endAddress": "151.236.70.255",
+      "announcedPrefix": "151.236.66.0/24",
+      "asns": ["204720"]
+    },
+    {
+      "queryIP": "151.236.115.221",
+      "source": "https://rdap.db.ripe.net/ip/151.236.115.221",
+      "name": "CDNVIDEO-NET",
+      "startAddress": "151.236.104.0",
+      "endAddress": "151.236.117.0",
+      "announcedPrefix": "151.236.115.0/24",
+      "asns": ["204720"]
+    },
+    {
+      "queryIP": "155.212.234.5",
+      "source": "https://rdap.db.ripe.net/ip/155.212.234.5",
+      "name": "RU-SERVICEPIPE-19911202",
+      "startAddress": "155.212.234.0",
+      "endAddress": "155.212.235.255",
+      "announcedPrefix": "155.212.234.0/24",
+      "asns": ["201706"]
+    },
+    {
+      "queryIP": "185.31.113.61",
+      "source": "https://rdap.db.ripe.net/ip/185.31.113.61",
+      "name": "CDNVIDEO-NET-EU",
+      "startAddress": "185.31.113.0",
+      "endAddress": "185.31.113.255",
+      "announcedPrefix": "185.31.113.0/24",
+      "asns": ["57363"]
+    },
+    {
+      "queryIP": "185.40.155.13",
+      "source": "https://rdap.db.ripe.net/ip/185.40.155.13",
+      "name": "RU-CLUSTER-20131115",
+      "startAddress": "185.40.154.0",
+      "endAddress": "185.40.155.255",
+      "announcedPrefix": "185.40.155.0/24",
+      "asns": ["21030"]
+    },
+    {
+      "queryIP": "185.169.155.69",
+      "source": "https://rdap.db.ripe.net/ip/185.169.155.69",
+      "name": "RU-SERVICEPIPE-20160923",
+      "startAddress": "185.169.152.0",
+      "endAddress": "185.169.155.255",
+      "announcedPrefix": "185.169.155.0/24",
+      "asns": ["201706"]
+    },
+    {
+      "queryIP": "195.208.66.236",
+      "source": "https://rdap.db.ripe.net/ip/195.208.66.236",
+      "name": "NGENIX",
+      "startAddress": "195.208.64.0",
+      "endAddress": "195.208.79.255",
+      "announcedPrefix": "195.208.66.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "212.193.152.77",
+      "source": "https://rdap.db.ripe.net/ip/212.193.152.77",
+      "name": "NGENIX-INFRASTRUCTURE-NET",
+      "startAddress": "212.193.152.0",
+      "endAddress": "212.193.159.255",
+      "announcedPrefix": "212.193.152.0/23",
+      "asns": ["204878"]
+    },
+    {
+      "queryIP": "212.193.155.41",
+      "source": "https://rdap.db.ripe.net/ip/212.193.155.41",
+      "name": "NGENIX-INFRASTRUCTURE-NET",
+      "startAddress": "212.193.152.0",
+      "endAddress": "212.193.159.255",
+      "announcedPrefix": "212.193.155.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "212.193.157.120",
+      "source": "https://rdap.db.ripe.net/ip/212.193.157.120",
+      "name": "NGENIX-INFRASTRUCTURE-NET",
+      "startAddress": "212.193.152.0",
+      "endAddress": "212.193.159.255",
+      "announcedPrefix": "212.193.157.0/24",
+      "asns": ["34879"]
+    },
+    {
+      "queryIP": "213.24.64.17",
+      "source": "https://rdap.db.ripe.net/ip/213.24.64.17",
+      "name": "FNS-KRASNODAR",
+      "startAddress": "213.24.64.16",
+      "endAddress": "213.24.64.31",
+      "announcedPrefix": "213.24.64.0/24",
+      "asns": ["12389"]
+    },
+    {
+      "queryIP": "213.24.64.140",
+      "source": "https://rdap.db.ripe.net/ip/213.24.64.140",
+      "name": "RTCOMM-NTI",
+      "startAddress": "213.24.64.128",
+      "endAddress": "213.24.64.255",
+      "announcedPrefix": "213.24.64.0/24",
+      "asns": ["12389"]
+    }
+  ]
+}

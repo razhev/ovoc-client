@@ -13,6 +13,9 @@ extension BypassService {
         case .mosenergosbyt: return String(localized: "Мосэнергосбыт")
         case .tbank: return String(localized: "Т-Банк (Тинькофф)")
         case .sber: return String(localized: "Сбер")
+        case .vseinstrumenti: return String(localized: "ВсеИнструменты.ру")
+        case .fns: return String(localized: "ФНС России")
+        case .samokat: return String(localized: "Самокат")
         }
     }
 }

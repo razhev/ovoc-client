@@ -99,7 +99,7 @@ struct ImportView: View {
                         }
                     }
                     .buttonStyle(PkButtonStyle(kind: .primary, height: 60))
-                    .disabled(importing || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .disabled(importing || !tunnel.canEditKeys || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .padding(.top, 6)
 
                     if let error {
@@ -111,8 +111,12 @@ struct ImportView: View {
                         }
                     }
 
-                    if tunnel.status == .connected || tunnel.status == .connecting || tunnel.status == .reasserting {
-                        footnote(Text("VPN сейчас включён — на время смены ключа он будет отключён."))
+                    if let keyListError = tunnel.keyListError {
+                        footnote(Text(verbatim: keyListError))
+                        Button("Повторить") { Task { await tunnel.reloadKeys() } }
+                            .disabled(tunnel.profileOperationInProgress)
+                    } else if !tunnel.canEditKeys && !importing {
+                        footnote(Text("Чтобы изменить ключи, отключите VPN и дождитесь завершения операции."))
                     }
                     if !tunnel.hasRealConfig {
                         footnote(Text("Дальше iOS спросит: «\(Bundle.main.displayName) хочет добавить конфигурации VPN». Нажмите «Разрешить» и введите код-пароль — без этого разрешения приложение не может включать VPN. Спрашивают один раз."))
@@ -133,11 +137,11 @@ struct ImportView: View {
                 .padding(.bottom, 24)
             }
             .background(Pk.smetana.ignoresSafeArea())
-            .navigationTitle(tunnel.hasRealConfig ? Text("Сменить ключ") : Text("Добавить ключ"))
+            .navigationTitle(Text("Добавить ключ"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    (tunnel.hasRealConfig ? Text("Сменить ключ") : Text("Добавить ключ"))
+                    Text("Добавить ключ")
                         .font(.pkDisplay(22, relativeTo: .headline))
                         .foregroundStyle(Pk.sazha)
                         .accessibilityAddTraits(.isHeader)
@@ -151,6 +155,9 @@ struct ImportView: View {
             }
             .fileImporter(isPresented: $pickingFile, allowedContentTypes: [.item]) { result in
                 importFromFile(result)
+            }
+            .task {
+                if tunnel.status == .invalid && tunnel.hasRealConfig { await tunnel.reloadKeys() }
             }
             .interactiveDismissDisabled(importing)
             .onDisappear { text = "" }

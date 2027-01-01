@@ -100,13 +100,13 @@
         }
       }
     },
-    "VPN сейчас включён — на время смены ключа он будет отключён.": {
+    "«%@» — последний ключ. Профиль VPN и настройки «Без VPN» будут удалены. Для подключения понадобится снова импортировать ключ.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The VPN is on now — it will be disconnected while the key is being changed."
+            "value": "“%@” is the last key. The VPN profile and Outside VPN settings will be deleted. You’ll need to import a key again to connect."
           }
         }
       }
@@ -118,6 +118,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "“Exclude all” enables every service in the list. Selected services connect directly using your network’s IP address. Your selection is saved automatically."
+          }
+        }
+      }
+    },
+    "Активный ключ — %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active key — %@"
           }
         }
       }
@@ -188,13 +199,13 @@
         }
       }
     },
-    "В приложении нет аналитики, рекламы и учётных записей. Трафик идёт через сервер из вашего ключа; включённые вами исключения на экране «Без VPN» подключаются напрямую и видят IP обычной сети. Ключ и выбор исключений хранятся в настройках VPN на телефоне. Логи остаются на телефоне и отправляются, только если вы нажмёте «Поделиться» на экране «Логи».": {
+    "В приложении нет аналитики, рекламы и учётных записей. Трафик идёт через сервер из вашего ключа; включённые вами исключения на экране «Без VPN» подключаются напрямую и видят IP обычной сети. Ключи, их названия и выбор исключений хранятся в настройках VPN на телефоне. Логи остаются на телефоне и отправляются, только если вы нажмёте «Поделиться» на экране «Логи».": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The app has no analytics, ads or accounts. Traffic goes through the server in your key; exceptions you enable in Outside VPN connect directly and see your regular network IP. Your key and exception selection are stored in VPN settings on your phone. Logs stay on your phone and are sent only when you tap Share in Logs."
+            "value": "The app has no analytics, ads or accounts. Traffic goes through the server in your key; exceptions you enable in Outside VPN connect directly and see your regular network IP. Your keys, their names and your exception selection are stored in VPN settings on your phone. Logs stay on your phone and are sent only when you tap Share in Logs."
           }
         }
       }
@@ -206,6 +217,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "There is no Amnezia key in this text: a key starts with vpn://"
+          }
+        }
+      }
+    },
+    "Введите название от 1 до 64 символов.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a name between 1 and 64 characters."
           }
         }
       }
@@ -228,17 +250,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The key does not contain an Amnezia JSON configuration (%@)"
-          }
-        }
-      }
-    },
-    "ВсеИнструменты.ру": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "VseInstrumenti.ru"
           }
         }
       }
@@ -326,6 +337,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next, iOS will ask: “%@ Would Like to Add VPN Configurations”. Tap “Allow” and enter your passcode — without this permission the app cannot turn the VPN on. It asks only once."
+          }
+        }
+      }
+    },
+    "Действия с ключом «%@»": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions for “%@”"
+          }
+        }
+      }
+    },
+    "Диагностика недоступна, пока сохранены ключи VPN.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics are unavailable while VPN keys are saved."
           }
         }
       }
@@ -550,6 +583,17 @@
         }
       }
     },
+    "Ключ с таким названием уже есть. Выберите другое название.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s already a key with this name. Choose a different name."
+          }
+        }
+      }
+    },
     "Ключ скопирован не целиком — конец строки обрезан. Скопируйте ключ заново полностью": {
       "extractionState": "manual",
       "localizations": {
@@ -605,6 +649,17 @@
         }
       }
     },
+    "Мои ключи": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My keys"
+          }
+        }
+      }
+    },
     "Мосэнергосбыт": {
       "extractionState": "manual",
       "localizations": {
@@ -638,6 +693,17 @@
         }
       }
     },
+    "Название ключа": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key name"
+          }
+        }
+      }
+    },
     "Настройки исключений повреждены или созданы другой версией приложения. Сохраните выбор заново на экране «Без VPN».": {
       "extractionState": "manual",
       "localizations": {
@@ -660,6 +726,17 @@
         }
       }
     },
+    "Не удалось изменить ключи": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t update keys"
+          }
+        }
+      }
+    },
     "Не удалось импортировать ключ: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -678,17 +755,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not resolve the IPv4 address of server “%@”"
-          }
-        }
-      }
-    },
-    "Не удалось отключить VPN перед сменой ключа. Отключите его кнопкой и повторите импорт.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Could not turn the VPN off before changing the key. Disconnect it with the button and import again."
           }
         }
       }
@@ -722,6 +788,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not read the VPN profile. Reopen this screen."
+          }
+        }
+      }
+    },
+    "Не удалось прочитать список ключей. Проверьте версию приложения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the key list. Check your app version."
           }
         }
       }
@@ -902,6 +979,28 @@
         }
       }
     },
+    "Открывает список ключей": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the key list"
+          }
+        }
+      }
+    },
+    "Отмена": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
     "Отменить": {
       "extractionState": "manual",
       "localizations": {
@@ -909,6 +1008,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Переименовать": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
+    "Переименовать ключ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename key"
           }
         }
       }
@@ -946,13 +1067,24 @@
         }
       }
     },
-    "Повторите импорт": {
+    "Повторите попытку": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import again"
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "Повторить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
           }
         }
       }
@@ -1040,6 +1172,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy Policy"
+          }
+        }
+      }
+    },
+    "После удаления «%@» активным станет «%@». Для восстановления удалённого ключа потребуется повторный импорт.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting “%@” will make “%@” the active key. You’ll need to import the deleted key again to restore it."
           }
         }
       }
@@ -1176,17 +1319,6 @@
         }
       }
     },
-    "Самокат": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Samokat"
-          }
-        }
-      }
-    },
     "Сбер": {
       "extractionState": "manual",
       "localizations": {
@@ -1264,17 +1396,6 @@
         }
       }
     },
-    "Сменить ключ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change Key"
-          }
-        }
-      }
-    },
     "Сначала добавьте ключ VPN.": {
       "extractionState": "manual",
       "localizations": {
@@ -1303,6 +1424,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saving…"
+          }
+        }
+      }
+    },
+    "Сохранить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Список ключей изменился. Проверьте выбор и повторите действие.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key list has changed. Check your selection and try again."
           }
         }
       }
@@ -1384,6 +1527,28 @@
         }
       }
     },
+    "Удалить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Удалить ключ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete key?"
+          }
+        }
+      }
+    },
     "Ушат пустой": {
       "extractionState": "manual",
       "localizations": {
@@ -1391,17 +1556,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The tub is empty"
-          }
-        }
-      }
-    },
-    "ФНС России": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Federal Tax Service"
           }
         }
       }
@@ -1428,6 +1582,28 @@
         }
       }
     },
+    "Чтобы восстановить «%@», понадобится снова импортировать ключ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to import “%@” again to restore it."
+          }
+        }
+      }
+    },
+    "Чтобы изменить ключи, отключите VPN и дождитесь завершения операции.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To edit keys, disconnect the VPN and wait for any pending operation to finish."
+          }
+        }
+      }
+    },
     "Чтобы подключаться к серверу, добавьте ключ vpn://… — его выдаёт владелец сервера.": {
       "extractionState": "manual",
       "localizations": {
@@ -1446,6 +1622,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Experimental feature. The catalog still needs device testing; some service features may not work."
+          }
+        }
+      }
+    },
+    "Этот ключ уже есть в списке.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This key is already in the list."
           }
         }
       }
@@ -1534,6 +1721,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenVPN protocol core"
+          }
+        }
+      }
+    },
+    "ВсеИнструменты.ру": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VseInstrumenti.ru"
+          }
+        }
+      }
+    },
+    "Самокат": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Samokat"
+          }
+        }
+      }
+    },
+    "ФНС России": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Federal Tax Service"
           }
         }
       }

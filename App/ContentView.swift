@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var busy = false
     @State private var launchActionDone = false
     @State private var showingImport = false
+    @State private var showingKeys = false
     @State private var showingServiceBypass = false
 
     var body: some View {
@@ -23,16 +24,21 @@ struct ContentView: View {
             StoveScreen(
                 stage: stage,
                 showKeyButton: tunnel.hasRealConfig,
+                activeKeyName: tunnel.activeKey?.name,
                 systemHint: tunnel.status.localizedHint,
-                errorText: tunnel.lastError,
+                errorText: tunnel.keyListError ?? tunnel.lastError,
                 notice: tunnel.notice,
-                actionEnabled: !busy && !tunnel.profileOperationInProgress && tunnel.isLoaded,
+                actionEnabled: !busy && !tunnel.profileOperationInProgress && tunnel.isLoaded && tunnel.keyListError == nil,
                 bypassSummary: bypassSummary,
                 onServiceBypass: { showingServiceBypass = true },
+                onKeys: { showingKeys = true },
                 onImport: { showingImport = true },
                 onToggle: toggle
             )
             .toolbar(.hidden, for: .navigationBar)
+            .fullScreenCover(isPresented: $showingKeys) {
+                KeyListView(tunnel: tunnel)
+            }
             .sheet(isPresented: $showingImport) {
                 ImportView(tunnel: tunnel)
             }
@@ -98,7 +104,7 @@ struct ContentView: View {
         case .connected: return .on
         case .reasserting: return .reconnecting
         case .disconnecting: return .stopping
-        default: return tunnel.lastError == nil ? .off : .failed
+        default: return tunnel.lastError == nil && tunnel.keyListError == nil ? .off : .failed
         }
     }
 
@@ -123,12 +129,14 @@ struct ContentView: View {
 struct StoveScreen: View {
     let stage: StoveStage
     let showKeyButton: Bool
+    var activeKeyName: String? = nil
     let systemHint: String?
     let errorText: String?
     let notice: String?
     let actionEnabled: Bool
     var bypassSummary: String? = nil
     var onServiceBypass: () -> Void = {}
+    var onKeys: () -> Void = {}
     let onImport: () -> Void
     let onToggle: () -> Void
 
@@ -137,7 +145,7 @@ struct StoveScreen: View {
             let top = geo.safeAreaInsets.top
             // Сцена рисуется 390×470; на коротких экранах её верх (стена,
             // труба) обрезается, чтобы панели хватило места.
-            let sceneHeight = min(geo.size.width * 470 / 390, (geo.size.height + top) * 0.56)
+            let sceneHeight = min(geo.size.width * 470 / 390, (geo.size.height + top) * (showKeyButton ? 0.49 : 0.56))
 
             ZStack(alignment: .top) {
                 Pk.smetana
@@ -164,11 +172,11 @@ struct StoveScreen: View {
         HStack {
             // Смена ключа; пока ключа нет, вход в импорт — большая кнопка внизу.
             if showKeyButton {
-                Button(action: onImport) {
+                Button(action: onKeys) {
                     PkIconView(icon: .sack)
                 }
                 .buttonStyle(PkRoundButtonStyle())
-                .accessibilityLabel(Text("Сменить ключ"))
+                .accessibilityLabel(Text("Мои ключи"))
             } else {
                 Color.clear.frame(width: 44, height: 44)
             }
@@ -218,6 +226,21 @@ struct StoveScreen: View {
                     VStack(alignment: .leading, spacing: 14) {
                         PkChip(icon: stage.chipIcon, text: stage.chip, fill: stage.chipFill, ink: stage.chipInk)
                         PkHeading(text: stage.title)
+                        if let activeKeyName {
+                            Button(action: onKeys) {
+                                HStack(spacing: 10) {
+                                    PkIconView(icon: .sack)
+                                    Text(verbatim: activeKeyName)
+                                        .lineLimit(1)
+                                        .truncationMode(.middle)
+                                    Spacer(minLength: 0)
+                                    PkIconView(icon: .back, size: 18).rotationEffect(.degrees(180))
+                                }
+                            }
+                            .buttonStyle(PkSmallButtonStyle())
+                            .accessibilityLabel(Text("Активный ключ — \(activeKeyName)"))
+                            .accessibilityHint(Text("Открывает список ключей"))
+                        }
                         Button(action: onServiceBypass) {
                             if let bypassSummary {
                                 Label { Text(verbatim: bypassSummary) } icon: { Image(systemName: "arrow.triangle.branch") }

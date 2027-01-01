@@ -29,6 +29,15 @@ final class TunnelManager: ObservableObject {
     @Published private(set) var serviceBypassPolicy: ServiceBypassPolicy?
     @Published private(set) var serviceBypassError: String?
 
+    @Published private(set) var keys: [VPNKeyInfo] = []
+    @Published private(set) var activeKey: VPNKeyInfo?
+    @Published private(set) var keyListError: String?
+
+    var canEditKeys: Bool {
+        isLoaded && !profileOperationInProgress && keyListError == nil &&
+            VPNKeyRing.canEdit(status: manager?.connection.status)
+    }
+
     var canEditServiceBypass: Bool {
         isLoaded && !loadFailed && hasRealConfig && !isTunnelActive && !profileOperationInProgress
     }
@@ -64,7 +73,6 @@ final class TunnelManager: ObservableObject {
     func load() async {
         guard !profileOperationInProgress else { return }
         profileOperationInProgress = true
-        defer { isLoaded = true }
         do {
             let managers = try await NETunnelProviderManager.loadAllFromPreferences()
             manager = managers.first
@@ -72,6 +80,7 @@ final class TunnelManager: ObservableObject {
             logger.log("load: profiles=\(managers.count) appGroup=\(SharedPaths.containerURL == nil ? "UNAVAILABLE" : "ok")")
             refreshDerivedState()
         } catch {
+            isLoaded = true
             loadFailed = true
             logger.log("load FAILED: \(Self.raw(error))")
             lastError = explain(error)
@@ -79,6 +88,7 @@ final class TunnelManager: ObservableObject {
             profileOperationInProgress = false
             return
         }
+        isLoaded = true
         profileOperationInProgress = false
         #if DEBUG
         await importDebugKeyIfPresent()
@@ -130,24 +140,13 @@ final class TunnelManager: ObservableObject {
     /// ЕДИНСТВЕННЫЙ путь импорта ключа: им пользуются и экран импорта (вставка,
     /// файл), и DEBUG-мост `make push-key` — один путь, одна проверка.
     ///
-    /// Порядок выбран так, чтобы неудача ничего не портила: сначала ключ целиком
-    /// разбирается (до этого момента профиль не трогаем), затем поднятый VPN
-    /// отключается, и только потом профиль перезаписывается. При первом импорте
-    /// на шаге записи появляется системный диалог «…хочет добавить конфигурации VPN».
-    ///
-    /// В лог идут только размеры и вид ошибки: ни ключ, ни профиль, ни адреса.
-    /// - Returns: название сервера из ключа (для сообщения на экране).
+    /// Разбор выполняется под общей блокировкой операций с профилем.
+    /// После DNS-запроса перечитываем профиль и повторно проверяем статус.
     @discardableResult
     func importKey(_ text: String, source: KeySource) async throws -> String {
-        guard !profileOperationInProgress else {
-            throw ImportFailure(errorDescription: Self.explainBypass(ServiceBypassError.profileBusy))
-        }
-        profileOperationInProgress = true
+        try beginKeyChange()
         defer { profileOperationInProgress = false }
         logger.log("import[\(source.rawValue)]: start, text=\(text.utf8.count) bytes")
-
-        // Разбор — не на главном потоке: если hostName в ключе — домен, внутри
-        // синхронный DNS-запрос.
         let config: ImportedConfig
         do {
             config = try await Task.detached(priority: .userInitiated) {
@@ -157,51 +156,26 @@ final class TunnelManager: ObservableObject {
             logger.log("import FAILED: parse: \(Self.logCode(error))")
             throw ImportFailure(errorDescription: Self.explainParse(error))
         }
+        return try await addProfile(config)
+    }
 
-        // Менять профиль под работающим туннелем нельзя: расширение продолжит
-        // жить со старым конфигом, а статус на экране будет врать.
-        if isTunnelActive {
-            logger.log("import: tunnel is up — stopping before profile change")
-            guard await stopAndWait() else {
-                logger.log("import FAILED: tunnel did not stop in time")
-                throw ImportFailure(errorDescription: String(localized:
-                    "Не удалось отключить VPN перед сменой ключа. Отключите его кнопкой и повторите импорт."))
-            }
+    private func addProfile(_ config: ImportedConfig) async throws -> String {
+        var name = VPNKeyRing.validName(config.description) ?? config.serverIP
+        let info = VPNKeyInfo(id: UUID(), name: name, serverIP: config.serverIP)
+        try await updateKeys {
+            let saved = try $0.add(.init(info: info, ovpn: config.ovpnProfile, dns1: config.dns1, dns2: config.dns2))
+            name = saved.name
         }
-
-        do {
-            try await timed { try await self.apply(config: config) }
-        } catch {
-            logger.log("import FAILED: save profile: \(Self.raw(Self.unwrap(error).error))")
-            throw ImportFailure(errorDescription:
-                explain(error, retry: String(localized: "Повторите импорт")))
-        }
-
         logger.log("import OK: profile=\(config.ovpnProfile.utf8.count) bytes")
-        lastError = nil
-        notice = String(localized: "Ключ импортирован: «\(config.description)»")
-        return config.description
+        notice = String(localized: "Ключ импортирован: «\(name)»")
+        return name
     }
 
     private var isTunnelActive: Bool {
         switch manager?.connection.status {
-        case .connected, .connecting, .reasserting, .disconnecting: return true
-        default: return false
+        case nil, .invalid, .disconnected: return false
+        default: return true
         }
-    }
-
-    /// Останавливает туннель и ждёт статуса «Отключено» (обычно 1–2 секунды;
-    /// расширение страхует остановку своим таймером на 5 секунд).
-    private func stopAndWait(timeout: TimeInterval = 10) async -> Bool {
-        guard let connection = manager?.connection else { return true }
-        userRequestedStop = true
-        connection.stopVPNTunnel()
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            if connection.status == .disconnected || connection.status == .invalid { return true }
-            try? await Task.sleep(nanoseconds: 200_000_000)
-        }
-        return false
     }
 
     /// Вид ошибки разбора для лога — без значений из ключа (у notAnIPv4 внутри
@@ -262,10 +236,9 @@ final class TunnelManager: ObservableObject {
                 // Диагностика: готовый .ovpn без Cloak (например, к временному
                 // тестовому серверу). Мимо ConfigKit — там обязателен контейнер Cloak.
                 let config = try Self.rawProfileConfig(key)
-                try await apply(config: config)
-                logger.log("debug .ovpn imported: profile=\(config.ovpnProfile.utf8.count) bytes")
-                lastError = nil
-                notice = String(localized: "Ключ импортирован: «\(config.description)»")
+                try beginKeyChange()
+                defer { profileOperationInProgress = false }
+                _ = try await addProfile(config)
             } else {
                 try await importKey(key, source: .debugBridge)
             }
@@ -304,56 +277,119 @@ final class TunnelManager: ObservableObject {
     }
     #endif
 
-    /// Сохраняет боевой конфиг в профиль туннеля.
-    func apply(config: ImportedConfig) async throws {
-        let manager = self.manager ?? NETunnelProviderManager()
+    // MARK: - Сохранённые ключи
 
-        let preservedPolicy = (manager.protocolConfiguration as? NETunnelProviderProtocol)?
-            .providerConfiguration?[TunnelConfigKeys.serviceBypassPolicy]
+    private var providerConfiguration: [String: Any]? {
+        (manager?.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration
+    }
 
-        let proto = NETunnelProviderProtocol()
-        proto.providerBundleIdentifier = Self.tunnelBundleID
-        proto.serverAddress = config.serverIP
-        proto.providerConfiguration = [
-            TunnelConfigKeys.ovpnConfig: config.ovpnProfile,
-            TunnelConfigKeys.serverIP: config.serverIP,
-            TunnelConfigKeys.dns1: config.dns1,
-            TunnelConfigKeys.dns2: config.dns2,
-        ]
-        if let preservedPolicy {
-            proto.providerConfiguration?[TunnelConfigKeys.serviceBypassPolicy] = preservedPolicy
+    private var busyFailure: ImportFailure {
+        ImportFailure(errorDescription: String(localized: "Чтобы изменить ключи, отключите VPN и дождитесь завершения операции."))
+    }
+
+    private func beginKeyChange() throws {
+        guard canEditKeys else {
+            if let keyListError { throw ImportFailure(errorDescription: keyListError) }
+            throw busyFailure
         }
+        profileOperationInProgress = true
+    }
 
-        manager.protocolConfiguration = proto
-        manager.localizedDescription = Bundle.main.displayName
-        manager.isEnabled = true
-        // Авто-подключение (on-demand) сознательно выключено: при недоступном
-        // сервере iOS переподключалась бы бесконечно, а смена ключа (стоп →
-        // запись профиля) ломалась бы о немедленный перезапуск туннеля системой.
-        manager.isOnDemandEnabled = false
-
+    func reloadKeys() async {
+        guard !profileOperationInProgress else { return }
+        profileOperationInProgress = true
+        defer { profileOperationInProgress = false }
         do {
-            try await manager.saveToPreferences()
-            // A successful save alone does not prove our in-memory profile is current.
-            try await manager.loadFromPreferences()
+            manager = try await NETunnelProviderManager.loadAllFromPreferences().first
+            loadFailed = false
+        } catch { loadFailed = true }
+        refreshDerivedState()
+    }
+
+    func selectKey(_ id: UUID) async throws {
+        try beginKeyChange()
+        defer { profileOperationInProgress = false }
+        try await updateKeys { try $0.select(id) }
+    }
+
+    func renameKey(_ id: UUID, to name: String) async throws {
+        try beginKeyChange()
+        defer { profileOperationInProgress = false }
+        try await updateKeys { try $0.rename(id, to: name) }
+    }
+
+    func deleteKey(_ id: UUID) async throws {
+        try beginKeyChange()
+        defer { profileOperationInProgress = false }
+        try await updateKeys { try $0.remove(id) }
+    }
+
+    /// The caller holds profileOperationInProgress across every await.
+    /// Use a fresh manager so a failed save never publishes the proposed keys.
+    private func updateKeys(_ change: (inout VPNKeyRing) throws -> Void) async throws {
+        do {
+            let current = try await NETunnelProviderManager.loadAllFromPreferences().first
+            guard !isTunnelActive, VPNKeyRing.canEdit(status: current?.connection.status) else {
+                throw busyFailure
+            }
+            let config = (current?.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration ?? [:]
+            var ring = try VPNKeyRing(configuration: config)
+            guard ring.keys == keys, ring.active == activeKey else { throw VPNKeyRing.Failure.missingKey }
+            try change(&ring)
+
+            if let updated = try ring.updating(config), let active = ring.active {
+                let profile = current ?? NETunnelProviderManager()
+                let proto = profile.protocolConfiguration?.copy() as? NETunnelProviderProtocol
+                    ?? NETunnelProviderProtocol()
+                proto.providerBundleIdentifier = Self.tunnelBundleID
+                proto.serverAddress = active.serverIP
+                proto.providerConfiguration = updated
+                profile.protocolConfiguration = proto
+                profile.localizedDescription = Bundle.main.displayName
+                if current == nil { profile.isEnabled = true }
+                profile.isOnDemandEnabled = false
+                guard VPNKeyRing.canEdit(status: current?.connection.status) else { throw busyFailure }
+                try await timed { try await profile.saveToPreferences() }
+                try await profile.loadFromPreferences()
+                manager = profile
+                guard try VPNKeyRing(configuration: providerConfiguration) == ring else {
+                    throw VPNKeyRing.Failure.invalidArchive
+                }
+            } else {
+                guard let current, VPNKeyRing.canEdit(status: current.connection.status) else { throw busyFailure }
+                try await current.removeFromPreferences()
+                manager = nil
+            }
+            loadFailed = false
+            refreshDerivedState()
+            lastError = nil
+            notice = nil
         } catch {
-            // Сохранить не дали (например, «Не разрешать» в системном диалоге).
-            // Объект в памяти уже изменён — перечитываем, чтобы прежний профиль
-            // остался таким, каким лежит в настройках системы.
+            // Recover from both rejected writes and failed read-back. If even
+            // this fails, keep edits disabled until the next successful read.
             do {
-                try await manager.loadFromPreferences()
-                self.manager = manager
+                manager = try await NETunnelProviderManager.loadAllFromPreferences().first
                 loadFailed = false
             } catch { loadFailed = true }
             refreshDerivedState()
-            throw error
+            if let failure = error as? ImportFailure { throw failure }
+            let message: String
+            switch error {
+            case VPNKeyRing.Failure.duplicate:
+                message = String(localized: "Этот ключ уже есть в списке.")
+            case VPNKeyRing.Failure.invalidName:
+                message = String(localized: "Введите название от 1 до 64 символов.")
+            case VPNKeyRing.Failure.nameInUse:
+                message = String(localized: "Ключ с таким названием уже есть. Выберите другое название.")
+            case VPNKeyRing.Failure.missingKey:
+                message = String(localized: "Список ключей изменился. Проверьте выбор и повторите действие.")
+            case VPNKeyRing.Failure.invalidArchive:
+                message = String(localized: "Не удалось прочитать список ключей. Проверьте версию приложения.")
+            default:
+                message = explain(error, retry: String(localized: "Повторите попытку"))
+            }
+            throw ImportFailure(errorDescription: message)
         }
-        // Известная особенность NE: без повторного load свежесохранённый
-        // профиль может не стартовать ("Missing protocol or protocol has
-        // invalid type").
-        self.manager = manager
-        loadFailed = false
-        refreshDerivedState()
     }
 
     // MARK: - Service routing preferences
@@ -416,10 +452,18 @@ final class TunnelManager: ObservableObject {
     /// Диагностика (`make dummy`): профиль-пустышка M1 — расширение поднимет
     /// фиктивный туннель с узким маршрутом (в providerConfiguration нет ovpnConfig —
     /// это и есть признак пустышки). Проверяет подпись, entitlements, App Group и
-    /// загрузку фреймворка без участия сервера. ЗАТИРАЕТ боевой профиль — после
-    /// неё ключ импортируется заново. Из интерфейса недоступна.
+    /// загрузку фреймворка без участия сервера. Не заменяет профиль с ключами.
     func applyDummyProfile() async throws {
-        let manager = self.manager ?? NETunnelProviderManager()
+        try beginKeyChange()
+        defer { profileOperationInProgress = false }
+        let current = try await NETunnelProviderManager.loadAllFromPreferences().first
+        let config = (current?.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration
+        guard current == nil || (config?["dummy"] as? Bool == true &&
+            config?[TunnelConfigKeys.ovpnConfig] == nil && config?[VPNKeyRing.archiveKey] == nil &&
+            VPNKeyRing.canEdit(status: current?.connection.status)) else {
+            throw ImportFailure(errorDescription: String(localized: "Диагностика недоступна, пока сохранены ключи VPN."))
+        }
+        let manager = current ?? NETunnelProviderManager()
 
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = Self.tunnelBundleID
@@ -444,7 +488,7 @@ final class TunnelManager: ObservableObject {
             await connect(allowDummy: true)
         } catch {
             logger.log("dummy profile FAILED: \(Self.raw(error))")
-            lastError = explain(error, retry: "make dummy")
+            lastError = (error as? ImportFailure)?.errorDescription ?? explain(error, retry: "make dummy")
         }
     }
     #endif
@@ -458,6 +502,11 @@ final class TunnelManager: ObservableObject {
     /// ключа (там же — системный диалог «…хочет добавить конфигурации VPN»).
     func connect(allowDummy: Bool = false) async {
         guard !profileOperationInProgress else { return }
+        guard keyListError == nil else {
+            lastError = keyListError
+            return
+        }
+        let requestedKey = activeKey
         profileOperationInProgress = true
         defer { profileOperationInProgress = false }
         lastError = nil
@@ -472,6 +521,7 @@ final class TunnelManager: ObservableObject {
             try await manager.loadFromPreferences()
             loadFailed = false
             refreshDerivedState()
+            guard verifySelection(requestedKey, allowDummy: allowDummy) else { return }
             let policy = try ServiceBypassPolicy(configuration:
                 (manager.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration)
             guard hasRealConfig || allowDummy else { throw ServiceBypassError.noProfile }
@@ -487,6 +537,8 @@ final class TunnelManager: ObservableObject {
                     try await manager.saveToPreferences()
                     try await manager.loadFromPreferences()
                 }
+                refreshDerivedState()
+                guard verifySelection(requestedKey, allowDummy: allowDummy) else { return }
             }
 
             // Ошибка прошлого запуска не должна всплыть после нового.
@@ -505,6 +557,20 @@ final class TunnelManager: ObservableObject {
             } catch { loadFailed = true }
             refreshDerivedState()
         }
+    }
+
+    /// The VPN in Settings may have changed since the user tapped Connect.
+    private func verifySelection(_ requested: VPNKeyInfo?, allowDummy: Bool) -> Bool {
+        if let keyListError {
+            lastError = keyListError
+            return false
+        }
+        if allowDummy && !hasRealConfig && providerConfiguration?["dummy"] as? Bool == true { return true }
+        guard let requested, activeKey == requested else {
+            lastError = String(localized: "Список ключей изменился. Проверьте выбор и повторите действие.")
+            return false
+        }
+        return true
     }
 
     func stop() {
@@ -532,13 +598,26 @@ final class TunnelManager: ObservableObject {
 
     private func refreshDerivedState() {
         status = manager?.connection.status ?? .invalid
-        let providerConfig = (manager?.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration
-        hasRealConfig = (providerConfig?[TunnelConfigKeys.ovpnConfig] as? String)?.isEmpty == false
+        let providerConfig = providerConfiguration
         serviceBypassPolicy = nil
         serviceBypassError = nil
         guard !loadFailed else {
+            keys = []
+            activeKey = nil
             serviceBypassError = String(localized: "Не удалось прочитать профиль VPN. Откройте экран заново.")
+            keyListError = serviceBypassError
             return
+        }
+        hasRealConfig = (providerConfig?[TunnelConfigKeys.ovpnConfig] as? String)?.isEmpty == false
+        do {
+            let ring = try VPNKeyRing(configuration: providerConfig)
+            keys = ring.keys
+            activeKey = ring.active
+            keyListError = nil
+        } catch {
+            keys = []
+            activeKey = nil
+            keyListError = String(localized: "Не удалось прочитать список ключей. Проверьте версию приложения.")
         }
         do { serviceBypassPolicy = try ServiceBypassPolicy(configuration: providerConfig) }
         catch { serviceBypassError = Self.explainBypass(error) }

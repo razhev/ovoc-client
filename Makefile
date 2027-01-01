@@ -77,7 +77,7 @@ disconnect:
 	@./scripts/debug-command.sh disconnect
 
 ## Диагностика без сервера: профиль-пустышка M1 (подпись, entitlements, App Group,
-## загрузка фреймворка). ЗАТИРАЕТ боевой профиль — после неё ключ импортировать заново.
+## загрузка фреймворка). Доступно только без сохранённых ключей.
 dummy:
 	@./scripts/launch-app.sh -dummyprofile
 

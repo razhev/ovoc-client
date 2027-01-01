@@ -1,7 +1,7 @@
 # OVoC Client — политика конфиденциальности / Privacy Policy
 
-Редакция от 6 октября 2026 г., начиная со сборки 0.1.0 (4).
-Effective October 6, 2026, starting with build 0.1.0 (4).
+Редакция от 1 января 2027 г., начиная со сборки 0.1.0 (18).
+Effective January 1, 2027, starting with build 0.1.0 (18).
 
 *English version below.*
 
@@ -17,8 +17,8 @@ OVoC Client — клиент OpenVPN over Cloak для **вашего собст
 
 Что приложение обрабатывает, чтобы работать:
 
-- **Ключ подключения** (профиль с сертификатами), который вы вставляете сами. Хранится только на телефоне, в настройках VPN iOS. Используется только для подключения к серверу из этого ключа.
-- **Ваш трафик**, пока VPN включён, следует маршрутам профиля VPN. На экране «Без VPN» вы можете дополнительно включить прямое подключение для сетей Ozon, Wildberries и Яндекса. Эти соединения используют обычную сеть телефона, а сервисы видят её IP-адрес. Правила действуют по IP: сторонний сервис на том же адресе тоже может подключаться напрямую. Остальной трафик сохраняет маршрутизацию профиля. Что происходит с трафиком на VPN-сервере, определяет его владелец. Как любой клиент OpenVPN, приложение сообщает этому серверу свою версию и платформу.
+- **Ключи подключения** (профили с сертификатами) и их названия хранятся на телефоне в настройках VPN iOS. Приложение использует выбранный ключ для подключения к указанному в нём серверу.
+- **Ваш трафик**, пока VPN включён, следует маршрутам профиля VPN. На экране «Без VPN» вы можете дополнительно включить прямое подключение для выбранных сервисов из [каталога](docs/SERVICE-BYPASS-CATALOG.md). Эти соединения используют обычную сеть телефона, а сервисы видят её IP-адрес. Правила действуют по IP: сторонний сервис на том же адресе тоже может подключаться напрямую. Остальной трафик сохраняет маршрутизацию профиля. Что происходит с трафиком на VPN-сервере, определяет его владелец. Как любой клиент OpenVPN, приложение сообщает этому серверу свою версию и платформу.
 - **Выбор исключений** сохраняется только в профиле VPN на телефоне. По умолчанию новые исключения выключены. Встроенный каталог поставляется вместе с приложением; приложение не загружает удалённые списки и не собирает историю посещений для его обновления.
 - **DNS-запросы.** Идут через туннель к DNS-серверам из ключа. Если в ключе их нет — к публичному DNS Cloudflare (1.1.1.1, 1.0.0.1), тоже через туннель. Если в ключе указано имя сервера, а не адрес, при импорте приложение один раз узнаёт адрес сервера через обычный DNS телефона.
 - **Логи работы** (`tunnel.log`, `app.log`). Остаются на телефоне; в них есть адрес сервера и технические сообщения OpenVPN, но нет ключа. Те же сообщения пишутся в системный журнал iOS на телефоне. Логи уходят с телефона, только если вы сами нажмёте «Поделиться» на экране «Логи», — туда, куда вы их отправите.
@@ -34,9 +34,9 @@ OVoC Client — клиент OpenVPN over Cloak для **вашего собст
 ### Хранение и удаление
 
 - Логи: не больше 256 КБ на файл, старые строки затираются. Лежат на телефоне, пока установлено приложение.
-- Ключ: лежит в настройках VPN, пока вы не удалите профиль или приложение.
+- Ключ можно удалить на экране «Мои ключи» при отключённом VPN. Удаление последнего ключа удаляет профиль VPN и сохранённый выбор исключений.
 - Выбор исключений: хранится вместе с профилем; его можно сбросить на экране «Без VPN» при отключённом соединении.
-- **Удалить всё:** удалите приложение — iOS удалит его профиль VPN и логи. Только ключ: Настройки → Основные → VPN и управление устройством → VPN → профиль OVoC Client → удалить.
+- **Удалить всё:** удалите приложение — iOS удалит его профиль VPN и логи. Чтобы удалить профиль со всеми ключами, откройте Настройки → Основные → VPN и управление устройством → VPN → профиль OVoC Client → удалить.
 - У разработчика ваших данных нет, удалять на его стороне нечего. Данные TestFlight удаляются по правилам Apple; чтобы выйти из тестирования — TestFlight → OVoC Client → «Прекратить тестирование».
 
 ### Отзыв согласия
@@ -59,8 +59,8 @@ OVoC Client is an OpenVPN over Cloak client for **your own** server. The app has
 
 What the app processes in order to work:
 
-- **The connection key** (a profile with certificates) that you paste in yourself. Stored only on the phone, in iOS VPN settings. Used only to connect to the server named in that key.
-- **Your traffic** while the VPN is on follows your VPN profile's routes. In Outside VPN, you can additionally enable direct connections to Ozon, Wildberries and Yandex networks. Those connections use the phone's regular network, and the services see that network's IP address. Rules apply to IP addresses: an unrelated service sharing the same address may also connect directly. Other traffic keeps the profile's routing policy. What happens to traffic on the VPN server is up to its owner. Like any OpenVPN client, the app tells that server its version and platform.
+- **Connection keys** (profiles with certificates) and their names are stored in iOS VPN settings on your phone. The app uses the selected key to connect to the server specified in that key.
+- **Your traffic** while the VPN is on follows your VPN profile's routes. In Outside VPN, you can additionally enable direct connections to selected services in the [catalog](docs/SERVICE-BYPASS-CATALOG.md). Those connections use the phone's regular network, and the services see that network's IP address. Rules apply to IP addresses: an unrelated service sharing the same address may also connect directly. Other traffic keeps the profile's routing policy. What happens to traffic on the VPN server is up to its owner. Like any OpenVPN client, the app tells that server its version and platform.
 - **Your exception selection** is stored only in the VPN profile on your phone. New exceptions are off by default. The catalog ships with the app; the app does not download remote lists or collect browsing history to update it.
 - **DNS queries.** They go through the tunnel to the DNS servers from the key; if the key has none, to Cloudflare's public DNS (1.1.1.1, 1.0.0.1), also through the tunnel. If the key names the server by hostname rather than address, the app looks the address up once through the phone's regular DNS when the key is imported.
 - **Activity logs** (`tunnel.log`, `app.log`). They stay on the phone; they contain the server address and OpenVPN technical messages, but not the key. The same messages are written to the iOS system log on the phone. Logs leave the phone only if you tap Share on the Logs screen yourself — and go wherever you send them.
@@ -76,9 +76,9 @@ If your key has no DNS servers of its own, system DNS queries go to Cloudflare's
 ### Retention and deletion
 
 - Logs: at most 256 KB per file, oldest lines overwritten. They stay on the phone while the app is installed.
-- Key: stays in VPN settings until you delete the profile or the app.
+- You can delete individual keys in My keys while disconnected. Deleting the last key removes the VPN profile and the saved exception selection.
 - Exception selection: stays with the profile; you can reset it in Outside VPN while disconnected.
-- **Delete everything:** delete the app, and iOS removes its VPN profile and logs. The key only: Settings → General → VPN & Device Management → VPN → OVoC Client profile → delete.
+- **Delete everything:** delete the app, and iOS removes its VPN profile and logs. To remove the profile with all its keys, go to Settings → General → VPN & Device Management → VPN → OVoC Client profile → delete.
 - The developer holds none of your data, so there is nothing to delete on the developer's side. TestFlight data is deleted under Apple's rules; to leave the beta — TestFlight → OVoC Client → Stop Testing.
 
 ### Withdrawing consent

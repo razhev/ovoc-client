@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026-12-01.1",
-  "reviewedAt": "2026-12-01",
+  "catalogVersion": "2027-01-01.1",
+  "reviewedAt": "2027-01-01",
   "compatibility": "experimental-device-validation-pending",
   "services": [
     {
@@ -1399,6 +1399,26 @@
             "egrul.nalog.ru"
           ],
           "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "46.235.188.74/32",
+          "source": "https://rdap.db.ripe.net/ip/46.235.188.74",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "npd.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "46.235.188.75/32",
+          "source": "https://rdap.db.ripe.net/ip/46.235.188.75",
+          "registryName": "NGENIX-NET",
+          "domains": [
+            "npd.nalog.ru",
+            "www.nalog.gov.ru"
+          ],
+          "scope": "dns-host-snapshot"
         }
       ]
     },
@@ -1499,6 +1519,962 @@
           "domains": [
             "cm.samokat.ru",
             "img.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.118.252/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.118.252",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn.samokat.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "vkusvill",
+      "routes": [
+        {
+          "cidr": "178.248.232.221/32",
+          "source": "https://rdap.db.ripe.net/ip/178.248.232.221",
+          "registryName": "QRATOR-9305",
+          "domains": [
+            "m.vkusvill.ru",
+            "online.vkusvill.ru",
+            "vkusvill.ru",
+            "www.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.238.176.0/24",
+          "source": "https://rdap.db.ripe.net/ip/193.238.176.80",
+          "registryName": "ORG-VJ99-RIPE",
+          "domains": [
+            "mobile.vkusvill.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "193.238.177.0/24",
+          "source": "https://rdap.db.ripe.net/ip/193.238.177.80",
+          "registryName": "ORG-VJ99-RIPE",
+          "domains": [
+            "mobile.vkusvill.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "185.178.210.133/32",
+          "source": "https://rdap.db.ripe.net/ip/185.178.210.133",
+          "registryName": "DDOS-GUARD-NET210",
+          "domains": [
+            "mobile-longpoll.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "94.79.19.57/32",
+          "source": "https://rdap.db.ripe.net/ip/94.79.19.57",
+          "registryName": "COMCOR-B2B-Clients",
+          "domains": [
+            "api.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.31.113.61/32",
+          "source": "https://rdap.db.ripe.net/ip/185.31.113.61",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn-mobile-backend.vkusvill.ru",
+            "img.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.71.248/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.71.248",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn1-img.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.31.113.248/32",
+          "source": "https://rdap.db.ripe.net/ip/185.31.113.248",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn1-img.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.118.252/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.118.252",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn-mobile-backend.vkusvill.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "magnit",
+      "routes": [
+        {
+          "cidr": "91.221.164.10/32",
+          "source": "https://rdap.db.ripe.net/ip/91.221.164.10",
+          "registryName": "RU-SERVISPIPE",
+          "domains": [
+            "chat-stream.ya.magnit.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "91.221.164.61/32",
+          "source": "https://rdap.db.ripe.net/ip/91.221.164.61",
+          "registryName": "RU-SERVISPIPE",
+          "domains": [
+            "middle-api.magnit.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "155.212.234.29/32",
+          "source": "https://rdap.db.ripe.net/ip/155.212.234.29",
+          "registryName": "RU-SERVICEPIPE-19911202",
+          "domains": [
+            "magnit.ru",
+            "moy.magnit.ru",
+            "www.magnit.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "158.160.135.189/32",
+          "source": "https://rdap.db.ripe.net/ip/158.160.135.189",
+          "registryName": "RU-YANDEXCLOUD",
+          "domains": [
+            "dostavka.magnit.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "188.72.103.125/32",
+          "source": "https://rdap.db.ripe.net/ip/188.72.103.125",
+          "registryName": "RU-YANDEX-TELECOM-20090709",
+          "domains": [
+            "images-foodtech.magnit.ru",
+            "magnit-api-cdn.prod.ya.magnit.ru",
+            "promo-images.prod.ya.magnit.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "pyaterochka",
+      "routes": [
+        {
+          "cidr": "91.206.100.36/32",
+          "source": "https://rdap.db.ripe.net/ip/91.206.100.36",
+          "registryName": "ORG-XCCL1-RIPE",
+          "domains": [
+            "id.x5.ru",
+            "x5id.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "91.221.164.42/32",
+          "source": "https://rdap.db.ripe.net/ip/91.221.164.42",
+          "registryName": "RU-SERVISPIPE",
+          "domains": [
+            "5d.5ka.ru",
+            "5ka.ru",
+            "www.5ka.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "188.72.103.101/32",
+          "source": "https://rdap.db.ripe.net/ip/188.72.103.101",
+          "registryName": "RU-YANDEX-TELECOM-20090709",
+          "domains": [
+            "5ka-cdn.x5static.net",
+            "5ka-media.x5static.net"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.232.108.22/32",
+          "source": "https://rdap.db.ripe.net/ip/193.232.108.22",
+          "registryName": "X5-CENTER",
+          "domains": [
+            "api.x5.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.232.108.28/32",
+          "source": "https://rdap.db.ripe.net/ip/193.232.108.28",
+          "registryName": "X5-CENTER",
+          "domains": [
+            "dostavka.5ka.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.232.108.201/32",
+          "source": "https://rdap.db.ripe.net/ip/193.232.108.201",
+          "registryName": "X5-CENTER",
+          "domains": [
+            "x5club.ru",
+            "x5club.x5.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "perekrestok",
+      "routes": [
+        {
+          "cidr": "91.206.100.36/32",
+          "source": "https://rdap.db.ripe.net/ip/91.206.100.36",
+          "registryName": "ORG-XCCL1-RIPE",
+          "domains": [
+            "id.x5.ru",
+            "x5id.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "91.206.100.40/32",
+          "source": "https://rdap.db.ripe.net/ip/91.206.100.40",
+          "registryName": "ORG-XCCL1-RIPE",
+          "domains": [
+            "files.perekrestok.ru",
+            "img.perekrestok.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "109.238.90.201/32",
+          "source": "https://rdap.db.ripe.net/ip/109.238.90.201",
+          "registryName": "RU-SERVICEPIPE-20101203",
+          "domains": [
+            "api.perekrestok.ru",
+            "my.perekrestok.ru",
+            "perekrestok.ru",
+            "www.perekrestok.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.71.131/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.71.131",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn-img.perekrestok.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.118.131/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.118.131",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdn-img.perekrestok.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "151.236.127.131/32",
+          "source": "https://rdap.db.ripe.net/ip/151.236.127.131",
+          "registryName": "CDNVIDEO-NET-EU",
+          "domains": [
+            "cdnv-img.perekrestok.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.232.108.22/32",
+          "source": "https://rdap.db.ripe.net/ip/193.232.108.22",
+          "registryName": "X5-CENTER",
+          "domains": [
+            "api.x5.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "193.232.108.201/32",
+          "source": "https://rdap.db.ripe.net/ip/193.232.108.201",
+          "registryName": "X5-CENTER",
+          "domains": [
+            "x5club.ru",
+            "x5club.x5.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "alfabank",
+      "routes": [
+        {
+          "cidr": "62.76.205.57/32",
+          "source": "https://rdap.db.ripe.net/ip/62.76.205.57",
+          "registryName": "RBS",
+          "domains": [
+            "payment.alfabank.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "217.12.97.157/32",
+          "source": "https://rdap.db.ripe.net/ip/217.12.97.157",
+          "registryName": "ALFA-BANK",
+          "domains": [
+            "api.alfabank.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "217.12.98.0/24",
+          "source": "https://rdap.db.ripe.net/ip/217.12.98.153",
+          "registryName": "ALFA-CLICK",
+          "domains": [
+            "alfa-mobile.alfabank.ru",
+            "click.alfabank.ru",
+            "web.alfabank.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "217.12.102.0/24",
+          "source": "https://rdap.db.ripe.net/ip/217.12.102.30",
+          "registryName": "ALFABANK-COMMERCE",
+          "domains": [
+            "id.alfabank.ru",
+            "link.alfabank.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "217.12.104.0/24",
+          "source": "https://rdap.db.ripe.net/ip/217.12.104.100",
+          "registryName": "ALFA-BANK-SITE",
+          "domains": [
+            "alfabank.ru",
+            "www.alfabank.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        }
+      ]
+    },
+    {
+      "id": "vtb",
+      "routes": [
+        {
+          "cidr": "178.176.128.128/32",
+          "source": "https://rdap.db.ripe.net/ip/178.176.128.128",
+          "registryName": "MF-MC-18072022",
+          "domains": [
+            "cdn.vtb.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.179.144.0/24",
+          "source": "https://rdap.db.ripe.net/ip/185.179.144.43",
+          "registryName": "VTB-BANK-NET",
+          "domains": [
+            "acs.vtb.ru",
+            "id.vtb.ru",
+            "online.sbpvtb.ru",
+            "online.vtb.ru",
+            "pay.vtb.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "185.179.146.0/24",
+          "source": "https://rdap.db.ripe.net/ip/185.179.146.33",
+          "registryName": "RU-VTB-BANK-20161128",
+          "domains": [
+            "acs.vtb.ru",
+            "id.vtb.ru",
+            "invest.vtb.ru",
+            "online.sbpvtb.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "195.242.82.0/24",
+          "source": "https://rdap.db.ripe.net/ip/195.242.82.13",
+          "registryName": "VTB-BANK-NET",
+          "domains": [
+            "vtb.ru",
+            "vtbrussia.ru",
+            "www.vtb.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "195.242.83.0/24",
+          "source": "https://rdap.db.ripe.net/ip/195.242.83.13",
+          "registryName": "VTB-BANK-NET",
+          "domains": [
+            "vtb.ru",
+            "vtbrussia.ru",
+            "www.vtb.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "217.14.63.0/24",
+          "source": "https://rdap.db.ripe.net/ip/217.14.63.140",
+          "registryName": "VTB-BANK-NET",
+          "domains": [
+            "3ds.vtb.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        }
+      ]
+    },
+    {
+      "id": "avito",
+      "routes": [
+        {
+          "cidr": "176.114.120.0/24",
+          "source": "https://rdap.db.ripe.net/ip/176.114.120.24",
+          "registryName": "AVITO_LLC",
+          "domains": [
+            "api.avito.ru",
+            "avito.ru",
+            "avito.st",
+            "m.avito.ru",
+            "s-static.avito.ru",
+            "st.avito.ru",
+            "www.avito.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "176.114.122.0/24",
+          "source": "https://rdap.db.ripe.net/ip/176.114.122.24",
+          "registryName": "AVITO_LLC",
+          "domains": [
+            "api.avito.ru",
+            "avito.ru",
+            "avito.st",
+            "m.avito.ru",
+            "s-static.avito.ru",
+            "st.avito.ru",
+            "www.avito.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "176.114.124.0/24",
+          "source": "https://rdap.db.ripe.net/ip/176.114.124.24",
+          "registryName": "AVITO_LLC",
+          "domains": [
+            "api.avito.ru",
+            "avito.ru",
+            "avito.st",
+            "m.avito.ru",
+            "s-static.avito.ru",
+            "st.avito.ru",
+            "www.avito.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "95.181.182.185/32",
+          "source": "https://rdap.db.ripe.net/ip/95.181.182.185",
+          "registryName": "RU-EDGECENTER-20090202",
+          "domains": [
+            "00.img.avito.st",
+            "10.img.avito.st",
+            "20.img.avito.st",
+            "30.img.avito.st",
+            "40.img.avito.st",
+            "50.img.avito.st",
+            "60.img.avito.st",
+            "70.img.avito.st",
+            "80.img.avito.st",
+            "90.img.avito.st",
+            "b00.img.avito.st",
+            "b20.img.avito.st",
+            "b40.img.avito.st",
+            "www.avito.st"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "130.117.76.67/32",
+          "source": "https://rdap.arin.net/registry/ip/130.117.76.67",
+          "registryName": "COGENT-EUROPEAN-OPERATIONS-001",
+          "domains": [
+            "c30.img.avito.st",
+            "c50.img.avito.st",
+            "c60.img.avito.st",
+            "c70.img.avito.st",
+            "c80.img.avito.st",
+            "c90.img.avito.st",
+            "www.avito.st"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "178.176.128.205/32",
+          "source": "https://rdap.db.ripe.net/ip/178.176.128.205",
+          "registryName": "MF-MC-18072022",
+          "domains": [
+            "b10.img.avito.st",
+            "b20.img.avito.st",
+            "b40.img.avito.st"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "213.244.171.241/32",
+          "source": "https://rdap.db.ripe.net/ip/213.244.171.241",
+          "registryName": "Carquadrin-Trading-Limited",
+          "domains": [
+            "c50.img.avito.st",
+            "c60.img.avito.st",
+            "c70.img.avito.st"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "2gis",
+      "routes": [
+        {
+          "cidr": "91.221.199.0/24",
+          "source": "https://rdap.db.ripe.net/ip/91.221.199.120",
+          "registryName": "DGIS-NET",
+          "domains": [
+            "static.2gis.com"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "91.236.49.0/24",
+          "source": "https://rdap.db.ripe.net/ip/91.236.49.1",
+          "registryName": "DGIS-NET",
+          "domains": [
+            "api.auth.2gis.com",
+            "api.photo.2gis.com",
+            "api.reviews.2gis.com",
+            "catalog.api.2gis.com",
+            "catalog.api.2gis.ru",
+            "jam.api.2gis.com",
+            "public-api.reviews.2gis.com",
+            "routing.api.2gis.com"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "91.236.51.0/24",
+          "source": "https://rdap.db.ripe.net/ip/91.236.51.50",
+          "registryName": "DGIS-NET",
+          "domains": [
+            "2gis.com",
+            "api.2gis.ru",
+            "id.2gis.com"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "95.129.232.210/32",
+          "source": "https://rdap.db.ripe.net/ip/95.129.232.210",
+          "registryName": "DDOS-GUARD-NET",
+          "domains": [
+            "2gis.ru",
+            "d-assets.2gis.ru",
+            "me.2gis.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "95.129.236.72/32",
+          "source": "https://rdap.db.ripe.net/ip/95.129.236.72",
+          "registryName": "RU-LLCDDOS-GUARD-20090225",
+          "domains": [
+            "account.2gis.com",
+            "keys.api.2gis.com",
+            "mapgl.2gis.com",
+            "styles.api.2gis.com",
+            "tile0.maps.2gis.com",
+            "tile1.maps.2gis.com",
+            "tile2.maps.2gis.com",
+            "tile3.maps.2gis.com",
+            "tile4.maps.2gis.com"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "178.176.128.128/32",
+          "source": "https://rdap.db.ripe.net/ip/178.176.128.128",
+          "registryName": "MF-MC-18072022",
+          "domains": [
+            "i0.photo.2gis.com",
+            "i1.photo.2gis.com",
+            "i2.photo.2gis.com",
+            "i3.photo.2gis.com",
+            "i4.photo.2gis.com",
+            "i5.photo.2gis.com",
+            "i6.photo.2gis.com",
+            "i7.photo.2gis.com",
+            "i8.photo.2gis.com",
+            "i9.photo.2gis.com"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "2a03:d000:2c02::128/128",
+          "source": "https://rdap.db.ripe.net/ip/2a03:d000:2c02::128",
+          "registryName": "MF-FCURP",
+          "domains": [
+            "i0.photo.2gis.com",
+            "i1.photo.2gis.com",
+            "i2.photo.2gis.com",
+            "i3.photo.2gis.com",
+            "i4.photo.2gis.com",
+            "i5.photo.2gis.com",
+            "i6.photo.2gis.com",
+            "i7.photo.2gis.com",
+            "i8.photo.2gis.com",
+            "i9.photo.2gis.com"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "pochta",
+      "routes": [
+        {
+          "cidr": "91.215.37.0/24",
+          "source": "https://rdap.db.ripe.net/ip/91.215.37.131",
+          "registryName": "RUSPOST",
+          "domains": [
+            "mobileapp.russianpost.ru",
+            "tracking.pochta.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "91.215.38.0/24",
+          "source": "https://rdap.db.ripe.net/ip/91.215.38.85",
+          "registryName": "RUSPOST",
+          "domains": [
+            "mobileapp.russianpost.ru"
+          ],
+          "scope": "registered-or-announced-service-network"
+        },
+        {
+          "cidr": "212.164.140.129/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.129",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pochta.ru",
+            "www.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.140.151/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.159",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pochta.ru",
+            "www.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.140.153/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.159",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pochta.ru",
+            "www.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.140.155/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.159",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "info.pochta.ru",
+            "otpravka.pochta.ru",
+            "passport.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.140.157/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.159",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "info.pochta.ru",
+            "otpravka.pochta.ru",
+            "passport.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.140.159/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.140.159",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "info.pochta.ru",
+            "otpravka.pochta.ru",
+            "passport.pochta.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        }
+      ]
+    },
+    {
+      "id": "rzd",
+      "routes": [
+        {
+          "cidr": "62.33.186.154/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.154",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.162/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.154",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.167/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.154",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.174/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.154",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.181/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.202",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.188/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.202",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.195/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.202",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "62.33.186.202/32",
+          "source": "https://rdap.db.ripe.net/ip/62.33.186.202",
+          "registryName": "CKIB-NET",
+          "domains": [
+            "ekmp-a-51.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "185.71.67.111/32",
+          "source": "https://rdap.db.ripe.net/ip/185.71.67.111",
+          "registryName": "RU-STORMNET-20140925",
+          "domains": [
+            "rzd-bonus.ru",
+            "www.rzd-bonus.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.120/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.121/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.122/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.123/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.124/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.125/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.126/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.127/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.128/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.129/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.130/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
+          ],
+          "scope": "dns-host-snapshot"
+        },
+        {
+          "cidr": "212.164.138.131/32",
+          "source": "https://rdap.db.ripe.net/ip/212.164.138.120",
+          "registryName": "Soc_Telco",
+          "domains": [
+            "pass.rzd.ru",
+            "rzd.ru",
+            "ticket.rzd.ru",
+            "www.rzd.ru"
           ],
           "scope": "dns-host-snapshot"
         }

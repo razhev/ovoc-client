@@ -16,6 +16,16 @@ extension BypassService {
         case .vseinstrumenti: return String(localized: "ВсеИнструменты.ру")
         case .fns: return String(localized: "ФНС России")
         case .samokat: return String(localized: "Самокат")
+        case .vkusvill: return String(localized: "ВкусВилл")
+        case .magnit: return String(localized: "Магнит")
+        case .pyaterochka: return String(localized: "Пятёрочка")
+        case .perekrestok: return String(localized: "Перекрёсток")
+        case .alfabank: return String(localized: "Альфа-Банк")
+        case .vtb: return String(localized: "ВТБ")
+        case .avito: return String(localized: "Авито")
+        case .twoGIS: return String(localized: "2ГИС")
+        case .pochta: return String(localized: "Почта России")
+        case .rzd: return String(localized: "РЖД")
         }
     }
 }

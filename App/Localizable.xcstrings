@@ -1757,6 +1757,116 @@
           }
         }
       }
+    },
+    "ВкусВилл": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VkusVill"
+          }
+        }
+      }
+    },
+    "Магнит": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnit"
+          }
+        }
+      }
+    },
+    "Пятёрочка": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyaterochka"
+          }
+        }
+      }
+    },
+    "Перекрёсток": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perekrestok"
+          }
+        }
+      }
+    },
+    "Альфа-Банк": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfa-Bank"
+          }
+        }
+      }
+    },
+    "ВТБ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VTB"
+          }
+        }
+      }
+    },
+    "Авито": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avito"
+          }
+        }
+      }
+    },
+    "2ГИС": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2GIS"
+          }
+        }
+      }
+    },
+    "Почта России": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian Post"
+          }
+        }
+      }
+    },
+    "РЖД": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian Railways (RZD)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

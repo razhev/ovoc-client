@@ -50,6 +50,24 @@ final class ServiceBypassRouteTests: XCTestCase {
         XCTAssertEqual(try ServiceBypassRoutes.applying([], to: original).ipv4Settings?.excludedRoutes?.count, 1)
     }
 
+    func testFullCatalogAppliesSharedHostsOnceAndPreservesTheTunnelRoutes() throws {
+        let policy = ServiceBypassPolicy(services: Set(BypassService.allCases))
+        let networks = try ServiceBypassCatalog.loadBundled().networks(for: policy)
+        let settings = try ServiceBypassRoutes.applying(networks, to: baseline())
+        let reapplied = try ServiceBypassRoutes.applying(networks, to: settings)
+        for result in [settings, reapplied] {
+            let v4 = try XCTUnwrap(result.ipv4Settings?.excludedRoutes)
+            let v6 = try XCTUnwrap(result.ipv6Settings?.excludedRoutes)
+            XCTAssertEqual(v4.count, networks.filter { !$0.isIPv6 }.count + 1)
+            XCTAssertEqual(v6.count, networks.filter(\.isIPv6).count)
+            for address in ["203.0.113.1", "91.206.100.36", "185.31.113.61", "178.176.128.128"] {
+                XCTAssertEqual(v4.filter { $0.destinationAddress == address }.count, 1, address)
+            }
+            XCTAssertTrue(v6.contains { $0.destinationAddress == "2a03:d000:2c02::128" && $0.destinationNetworkPrefixLength == 128 })
+            XCTAssertEqual(result.dnsSettings?.servers, ["1.1.1.1"])
+        }
+    }
+
     func testRejectsDNSConflictIncludingPublicYandexDNSAndIPv6() throws {
         for (dns, cidr) in [("77.88.8.8", "77.88.0.0/18"), ("2a02:6b8::feed", "2a02:6b8::/62")] {
             let settings = baseline()

@@ -2,13 +2,21 @@ import XCTest
 @testable import SharedRuntime
 
 final class ServiceBypassTests: XCTestCase {
-    func testLegacyProfilesAndAllSelectionsRoundTripAsPropertyLists() throws {
+    func testLegacyProfilesAndServiceSelectionsRoundTripAsPropertyLists() throws {
         XCTAssertEqual(try ServiceBypassPolicy(configuration: nil).services, [])
         XCTAssertEqual(try ServiceBypassPolicy(configuration: [:]).services, [])
-        for mask in 0..<(1 << BypassService.allCases.count) {
-            let services = Set(BypassService.allCases.enumerated().compactMap { i, item in
-                mask & (1 << i) == 0 ? nil : item
-            })
+        // Cover each ID alone, with every other ID, and as the only omission.
+        // Enumerating every subset would require over 8 million round trips.
+        let all = Set(BypassService.allCases)
+        var selections: [Set<BypassService>] = [[], all]
+        for (index, service) in BypassService.allCases.enumerated() {
+            selections.append([service])
+            selections.append(all.subtracting([service]))
+            for other in BypassService.allCases.dropFirst(index + 1) {
+                selections.append([service, other])
+            }
+        }
+        for services in selections {
             let policy = ServiceBypassPolicy(services: services)
             let config = policy.updating(["ovpnConfig": "certificate data", "serverIP": "203.0.113.1", "future": [1, 2]])
             let encoded = try PropertyListSerialization.data(fromPropertyList: config, format: .binary, options: 0)
@@ -86,6 +94,20 @@ final class ServiceBypassTests: XCTestCase {
         }
     }
 
+    func testBuild17SelectionDoesNotEnableNewServices() throws {
+        let ids = ["ozon", "wildberries", "yandex", "max", "cdek", "gosuslugi", "mosru",
+                   "mosenergosbyt", "tbank", "sber", "vseinstrumenti", "fns", "samokat"]
+        let saved: [String: Any] = [ServiceBypassPolicy.configurationKey: ["schemaVersion": 1, "services": ids]]
+        let policy = try ServiceBypassPolicy(configuration: saved)
+        XCTAssertEqual(Set(policy.services.map(\.rawValue)), Set(ids))
+        let networks = try ServiceBypassCatalog.loadBundled().networks(for: policy)
+        for address in ["193.238.176.80", "155.212.234.29", "91.221.164.42", "109.238.90.201",
+                        "217.12.98.153", "185.179.144.43", "176.114.120.24", "95.129.232.210",
+                        "212.164.140.129", "212.164.138.120"] {
+            XCTAssertFalse(networks.contains { $0.contains(address: address) }, address)
+        }
+    }
+
     func testMalformedCIDRsAndNonPublicNetworks() throws {
         for text in ["foo/24", "1.2.3.4/33", "::/129", "1.2.3.4/-1", "1.2.3.4/", "1.2.3.4", "1.2.3.4/24/1", "fe80::1%en0/64", "1.2.3.4\0/32"] {
             XCTAssertThrowsError(try IPNetwork(text), text)
@@ -150,11 +172,33 @@ final class ServiceBypassTests: XCTestCase {
             (.vseinstrumenti, ["185.169.155.85", "185.169.155.166", "185.40.155.13", "155.212.234.5"],
                              ["185.169.155.84", "185.169.155.69", "185.40.155.14", "155.212.234.6"]),
             (.fns, ["195.208.66.236", "212.193.155.41", "37.220.161.65", "213.24.64.17",
-                    "213.24.64.175", "213.24.64.178", "213.24.64.181", "213.24.64.140"],
+                    "213.24.64.175", "213.24.64.178", "213.24.64.181", "213.24.64.140",
+                    "46.235.188.74", "46.235.188.75"],
                    ["213.24.64.18", "213.24.64.176", "212.193.155.43", "213.59.253.7"]),
             (.samokat, ["109.238.88.243", "185.169.155.69", "185.31.113.61", "151.236.115.221",
-                        "151.236.66.125", "212.193.157.120", "92.53.68.17"],
+                        "151.236.66.125", "212.193.157.120", "92.53.68.17", "151.236.118.252"],
                        ["109.238.88.244", "185.169.155.85", "185.31.113.62", "212.193.157.121"]),
+            (.vkusvill, ["193.238.176.80", "193.238.177.80", "178.248.232.221", "185.178.210.133",
+                         "94.79.19.57", "185.31.113.61", "151.236.71.248", "185.31.113.248", "151.236.118.252"],
+                        ["193.238.178.80", "178.248.232.220", "185.31.113.62", "92.53.68.16", "2a00:ab00:610:1::1"]),
+            (.magnit, ["155.212.234.29", "91.221.164.61", "91.221.164.10", "158.160.135.189", "188.72.103.125"],
+                      ["155.212.234.30", "91.221.164.42", "158.160.135.190", "188.72.103.101"]),
+            (.pyaterochka, ["91.221.164.42", "193.232.108.28", "188.72.103.101", "91.206.100.36",
+                            "193.232.108.22", "193.232.108.201"],
+                           ["91.221.164.61", "109.238.90.201", "91.206.100.40", "193.232.108.23"]),
+            (.perekrestok, ["109.238.90.201", "91.206.100.40", "151.236.71.131", "151.236.118.131",
+                            "151.236.127.131", "91.206.100.36", "193.232.108.22", "193.232.108.201"],
+                           ["91.221.164.42", "193.232.108.28", "151.236.71.132"]),
+            (.avito, ["176.114.120.24", "176.114.122.52", "176.114.124.16", "95.181.182.185",
+                      "130.117.76.67", "178.176.128.205", "213.244.171.241"],
+                     ["176.114.121.24", "95.181.182.184", "130.117.76.68"]),
+            (.twoGIS, ["95.129.232.210", "91.236.49.1", "91.236.51.50", "91.221.199.120",
+                       "95.129.236.72", "178.176.128.128", "2a03:d000:2c02::128"],
+                      ["2a03:d000:2c02::129", "95.129.236.71", "91.236.50.1"]),
+            (.pochta, ["91.215.37.131", "91.215.38.85", "212.164.140.129", "212.164.140.157"],
+                      ["91.215.39.85", "212.164.140.130", "212.164.138.120"]),
+            (.rzd, ["212.164.138.120", "212.164.138.131", "185.71.67.111", "62.33.186.154", "62.33.186.202"],
+                   ["212.164.138.119", "212.164.138.132", "62.33.186.155", "212.164.140.129"]),
         ]
         for (service, included, excluded) in cases {
             let networks = try catalog.networks(for: ServiceBypassPolicy(services: [service]))
@@ -174,6 +218,12 @@ final class ServiceBypassTests: XCTestCase {
                       "178.130.128.27", "178.130.129.23", "178.130.129.253", "193.17.93.194"],
                      ["178.130.127.255", "178.130.130.1", "193.17.93.193", "193.17.93.195",
                       "84.252.149.51", "62.76.205.3"]),
+            (.alfabank, ["217.12.98.151", "217.12.98.153", "217.12.102.60", "217.12.104.100",
+                         "217.12.97.157", "62.76.205.57"],
+                        ["217.12.97.158", "217.12.105.88", "62.76.205.56", "62.76.205.3", "185.179.144.43"]),
+            (.vtb, ["195.242.82.13", "195.242.83.13", "185.179.144.43", "185.179.144.34",
+                    "185.179.146.34", "217.14.63.140", "217.14.63.204", "178.176.128.128"],
+                   ["185.179.145.43", "217.14.62.255", "178.176.128.127", "178.176.128.129", "217.12.98.153"]),
             (.sber, ["84.252.149.51", "84.252.149.147", "84.252.149.138", "84.252.149.220",
                      "84.252.149.16", "84.252.149.60", "194.54.14.141", "194.54.14.142",
                      "62.76.205.3", "62.76.205.110", "62.76.205.134"],

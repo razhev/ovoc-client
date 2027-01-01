@@ -6,6 +6,8 @@ public enum BypassService: String, CaseIterable, Codable, Hashable {
     case max, cdek, gosuslugi, mosru, mosenergosbyt
     case tbank, sber
     case vseinstrumenti, fns, samokat
+    case vkusvill, magnit, pyaterochka, perekrestok
+    case alfabank, vtb, avito, twoGIS = "2gis", pochta, rzd
 }
 
 public enum ServiceBypassError: String, Error, LocalizedError, CaseIterable {

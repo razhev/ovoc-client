@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0",
+  "build": "18",
+  "sourceCommit": "e7ebda4f4f986f0354497d33e71dc3a202ad8594",
+  "catalogVersion": "2027-01-01.1",
+  "catalogSHA256": "f84c43df526268e4db80103f7d4187676b8695894284078c5c51fc1afeb701b2",
+  "archiveVerified": true,
+  "dSYMs": {
+    "OVoCClient.app.dSYM": "5700AA0C-5B32-3C9D-8DDD-69020E374731",
+    "PacketTunnel.appex.dSYM": "85476848-3C37-3136-AADF-54A4995E014B",
+    "OpenVPNAdapter.framework.dSYM": "6BE97552-7AA3-39E8-A04E-E6B1E6E2D68C"
+  },
+  "buildId": "5d6841e7-0d53-452e-9702-36a2f6409b63",
+  "uploadedDate": "2027-01-02T04:45:21-08:00",
+  "expirationDate": "2027-04-02T05:45:21-07:00",
+  "processingState": "VALID",
+  "expired": false,
+  "beta": {
+    "internalBuildState": "IN_BETA_TESTING",
+    "externalBuildState": "IN_BETA_TESTING",
+    "autoNotifyEnabled": true
+  },
+  "betaReviewState": "APPROVED",
+  "groupAssignmentVerified": {
+    "internal": true,
+    "external": true
+  },
+  "testingNotesVerified": [
+    "en-GB",
+    "ru"
+  ],
+  "publicLink": "https://testflight.apple.com/join/KMXkHFyz",
+  "verifiedAt": "2027-01-02T12:46:57+00:00",
+  "archiveSDK": "iOS 26.2",
+  "exportXcode": "27.3",
+  "uploadSymbolsWarning": false,
+  "uploadWarning": "Apple accepted this archive built with iOS 26.2 SDK and warned that new uploads require iOS 27 SDK or later starting April 2027."
+}

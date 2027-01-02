@@ -29,8 +29,8 @@ hard to tell apart from a visit to a regular website.
 ## Install
 
 The app is distributed through TestFlight: [join the beta](https://testflight.apple.com/join/KMXkHFyz).
-It needs an iPhone with iOS 16 or newer and the TestFlight app. The current build is [0.1.0 (16)](https://github.com/razhev/ovoc-client/releases/tag/v0.1.0-build16),
-released on 2026-12-03. See [CHANGELOG.md](CHANGELOG.md) for the changes.
+It needs an iPhone with iOS 16 or newer and the TestFlight app. The current build is [0.1.0 (18)](https://github.com/razhev/ovoc-client/releases/tag/v0.1.0-build18),
+released on 2027-01-02. See [CHANGELOG.md](CHANGELOG.md) for the changes.
 
 It is not in the App Store. Apple's guideline 5.4 accepts VPN apps only from organizations, and
 the Russian storefront removes such clients on request.
